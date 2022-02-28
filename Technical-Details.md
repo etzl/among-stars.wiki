@@ -7,9 +7,9 @@ This is a window with text processing capabilities. Used to show information abo
 The following flags are supported by the processor:
 
 - `\b` tries to write all the characters between two of these flags on one line. If the character's length exceeds maximum line length, an exception is thrown
+- `\n` Fill current line with spaces until next line is reached. `ncurses` *does* support `\n` but writing it to the window will break other characters like the box around the window.
 - `*` **Make it bold**
 - `**` *Make it italic*
 - `***` ***Make it bold and italic***
-- `\n` Fill current line with spaces until next line is reached. `ncurses` *does* support `\n` but writing it to the window will break other characters like box round the window.
 
 **Note**: Combining bold and italic separately is not supported (e.g. \*testing \*\*with\*\* combination\*)
