@@ -7,9 +7,13 @@ This is a window with text processing capabilities. Used to show information abo
 The following flags are supported by the processor:
 
 - `\b` tries to write all the characters between two of these flags on one line. If the character's length exceeds maximum line length, an exception is thrown
-- `\n` Fill current line with spaces until next line is reached. `ncurses` *does* support `\n` but writing it to the window will break other characters like the box around the window.
+- `\n` Fill the current line with spaces until the next line is reached. `ncurses` *does* support `\n` but writing it to the window will break other characters like the box around the window.
 - `*` **Make it bold**
 - `**` *Make it italic*
 - `***` ***Make it bold and italic***
 
 **Note**: Combining bold and italic separately is not supported (e.g. \*testing \*\*with\*\* combination\*)
+
+# ESC Key
+
+There was a problem with <ESC> key which had too much timeout. This problem was fixed using `ESCDELAY` curses global variable, by setting it to `10` milliseconds (the default was `1000` milliseconds).
